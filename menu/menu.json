@@ -1,44 +1,40 @@
 {
   "menuItems": [
     {
-      "id": "drink-1",
       "name": "Sonoran Honey Cortado",
-      "category": "Espresso",
       "price": "$4.75",
-      "roast": "Medium Roast",
-      "description": "Double shot of our house espresso cut with velvety steamed milk and local desert mesquite honey.",
-      "image": "images/honey-cortado.jpg",
-      "alt": "Glass cortado topped with microfoam and a drizzle of honey"
-    },
-    {
-      "id": "drink-2",
-      "name": "Prickly Pear Cold Brew",
-      "category": "Cold Brew",
-      "price": "$5.50",
-      "roast": "Medium-Dark Roast",
-      "description": "18-hour slow-steeped Colombian cold brew infused with house-made prickly pear reduction and lime zest.",
-      "image": "images/prickly-pear-coldbrew.jpg",
-      "alt": "Iced cold brew coffee with a magenta prickly pear swirl"
-    },
-    {
-      "id": "drink-3",
-      "name": "Spiced Cardamom Oat Latte",
       "category": "Espresso",
-      "price": "$5.75",
       "roast": "Medium Roast",
-      "description": "Rich espresso shaken with freshly ground green cardamom, brown sugar syrup, and creamy oat milk.",
-      "image": "images/cardamom-latte.jpg",
-      "alt": "Ceramic mug of oat milk latte dusted with ground cardamom"
+      "image": "images/sonoran-honey-cortado.jpg",
+      "alt": "A glass cortado layered with double espresso, velvety microfoam, and local desert blossom honey",
+      "description": "Equal parts rich double-shot espresso and silky steamed milk infused with raw Arizona desert wildflower honey and a pinch of cinnamon."
     },
     {
-      "id": "drink-4",
-      "name": "Ethiopia Yirgacheffe Pour Over",
-      "category": "Single Origin",
+      "name": "Prickly Pear Cold Brew",
       "price": "$5.25",
+      "category": "Cold Brew",
+      "roast": "Dark Roast",
+      "image": "images/prickly-pear-cold-brew.jpg",
+      "alt": "Tall glass of iced cold brew coffee swirled with vibrant prickly pear syrup over ice",
+      "description": "Steeped for 18 hours for low-acidity chocolate notes, poured over ice and finished with house-made Sonoran prickly pear reduction."
+    },
+    {
+      "name": "Spiced Cardamom Oat Latte",
+      "price": "$5.50",
+      "category": "Signature Latte",
+      "roast": "Medium-Dark Roast",
+      "image": "images/cardamom-oat-latte.jpg",
+      "alt": "Ceramic mug of creamy oat milk latte dusted with freshly ground green cardamom",
+      "description": "Velvety steamed barista oat milk pulled over our house espresso blend with freshly cracked green cardamom pods and organic agave."
+    },
+    {
+      "name": "Ethiopia Yirgacheffe Pour Over",
+      "price": "$5.00",
+      "category": "Single Origin",
       "roast": "Light Roast",
-      "description": "Brewed to order on a Hario V60. Bright, floral cup with tasting notes of bergamot, jasmine, and white peach.",
-      "image": "images/ethiopian-pourover.jpg",
-      "alt": "Barista pouring hot water over coffee grounds in a glass dripper"
+      "image": "images/ethiopia-pour-over.jpg",
+      "alt": "Hand-poured single-origin coffee dripping from a ceramic V60 cone into a glass server",
+      "description": "Washed heirloom beans brewed to order in a ceramic V60 dripper, highlighting bright jasmine aromatics, bergamot, and white peach."
     }
   ]
 }
