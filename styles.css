@@ -1,5 +1,9 @@
 /* CSS BY Garrett Chin */
 
+/* IMPORTED FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+
 /* ---------- CSS Variables ---------- */
 :root {
   /* Theme Colors */
