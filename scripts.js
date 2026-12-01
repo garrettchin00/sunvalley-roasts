@@ -1,3 +1,17 @@
+/**
+ * Sun Valley Roasts Coffee Co. - Main JavaScript
+ * Author: Garrett Chin
+ *
+ * Tools & Libraries Used:
+ * - jQuery 3.7.1 (https://jquery.com/)
+ * - jQuery UI 1.14.1 (https://jqueryui.com/) - Accordion & Datepicker Widgets
+ * - Google Fonts: Cabin & Open Sans
+ *
+ * Asset & Image Sources:
+ * - Custom SVG brand logo created by Garrett Chin
+ * - Hero slideshow & menu photography sourced from [Insert your photo source, e.g., Unsplash / Pexels / personal photography]
+ */
+
 "use strict";
 
 const STORAGE_KEY = "sunValleyFavoriteOrder";
@@ -6,8 +20,8 @@ $(document).ready(function () {
     // 1. Initialize Hero Slideshow / Carousel
     initHeroCarousel();
 
-    // 2. Initialize jQuery UI Accordion Widget (Brew Guide)
-    initBrewGuideWidget();
+    // 2. Initialize jQuery UI Widgets (Brew Guide Accordion & Pickup Datepicker)
+    initJQueryUIWidgets();
 
     // 3. Load Signature Cafe Menu via AJAX
     loadCafeMenu();
@@ -38,8 +52,8 @@ function initHeroCarousel() {
         $slides.removeClass("is-active").stop(true, true).fadeOut(350);
         $slides.eq(currentIndex).addClass("is-active").stop(true, true).fadeIn(350);
 
-        $dots.removeClass("is-active").attr("aria-selected", "false");
-        $dots.eq(currentIndex).addClass("is-active").attr("aria-selected", "true");
+        $dots.removeClass("is-active").attr("aria-pressed", "false");
+        $dots.eq(currentIndex).addClass("is-active").attr("aria-pressed", "true");
     }
 
     function startAutoSlide() {
@@ -80,17 +94,24 @@ function initHeroCarousel() {
 }
 
 /**
- * 2. JQUERY UI WIDGET / PLUGIN
- * Initializes the interactive Brew Guide accordion outside the carousel.
+ * 2. JQUERY UI WIDGETS
+ * Initializes the interactive Brew Guide accordion and Pickup Datepicker.
  */
-function initBrewGuideWidget() {
+function initJQueryUIWidgets() {
     const $accordion = $("#brew-accordion");
-
     if ($accordion.length > 0 && $.fn.accordion) {
         $accordion.accordion({
             heightStyle: "content",
             collapsible: true,
             active: 0
+        });
+    }
+
+    const $pickupDate = $("#pickup-date");
+    if ($pickupDate.length > 0 && $.fn.datepicker) {
+        $pickupDate.datepicker({
+            minDate: 0,
+            dateFormat: "mm/dd/yy"
         });
     }
 }
@@ -168,7 +189,12 @@ function initFavoriteOrderStorage() {
             name: $("#customer-name").val().trim(),
             drink: $("#favorite-drink").val(),
             milk: $("#milk-choice").val(),
-            temp: $("#temp-choice").val()
+            sweetener: $("#sweetener-choice").val(),
+            temp: $("#temp-choice").val(),
+            pastry: $("#favorite-pastry").val(),
+            notes: $("#custom-notes").val().trim(),
+            pickupDate: $("#pickup-date").val().trim(),
+            pickupTime: $("#pickup-time").val().trim()
         };
 
         if (!orderData.name || !orderData.drink) {
@@ -210,15 +236,33 @@ function displaySavedOrder() {
 
     try {
         const savedOrder = JSON.parse(rawData);
-        const message = `Welcome back, ${savedOrder.name}! Your usual order: ${savedOrder.temp} ${savedOrder.drink} (${savedOrder.milk}).`;
+
+        // Combine optional milk & sweetener details cleanly
+        const customizations = [savedOrder.milk, savedOrder.sweetener].filter(Boolean);
+        const customPart = customizations.length > 0 ? ` (${customizations.join(", ")})` : "";
+
+        const pastryPart = savedOrder.pastry ? ` + ${savedOrder.pastry}` : "";
+        const pickupPart =
+            savedOrder.pickupDate && savedOrder.pickupTime
+                ? ` — Pickup: ${savedOrder.pickupDate} at ${savedOrder.pickupTime}`
+                : "";
+        const notesPart = savedOrder.notes ? ` | Notes: "${savedOrder.notes}"` : "";
+
+        const message = `Welcome back, ${savedOrder.name}! Your usual order: ${savedOrder.temp} ${savedOrder.drink}${customPart}${pastryPart}${pickupPart}${notesPart}.`;
 
         $("#saved-order-text").text(message);
         $("#saved-order-banner").removeAttr("hidden");
 
+        // Restore all form inputs on page reload
         $("#customer-name").val(savedOrder.name);
         $("#favorite-drink").val(savedOrder.drink);
-        $("#milk-choice").val(savedOrder.milk);
-        $("#temp-choice").val(savedOrder.temp);
+        $("#milk-choice").val(savedOrder.milk || "");
+        $("#sweetener-choice").val(savedOrder.sweetener || "");
+        $("#temp-choice").val(savedOrder.temp || "Hot");
+        $("#favorite-pastry").val(savedOrder.pastry || "");
+        $("#custom-notes").val(savedOrder.notes || "");
+        $("#pickup-date").val(savedOrder.pickupDate || "");
+        $("#pickup-time").val(savedOrder.pickupTime || "");
     } catch (error) {
         console.warn("Corrupted localStorage data cleared:", error);
         localStorage.removeItem(STORAGE_KEY);
