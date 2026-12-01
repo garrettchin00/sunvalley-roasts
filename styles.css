@@ -210,3 +210,136 @@
     grid-column: span 1;
   }
 }
+
+/* Sticky Header & Nav */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #231912;
+    border-bottom: 2px solid #D97736;
+}
+
+.header-container {
+    width: 1280px;
+    max-width: 100%;
+    height: 74px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #FAF6F0;
+}
+
+.brand-name {
+    font-family: "Cabin", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-list a {
+    font-family: "Cabin", sans-serif;
+    text-decoration: none;
+    color: #E8DFD5;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus {
+    color: #F29F58;
+}
+
+.nav-list a.nav-cta {
+    background-color: #D97736;
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 6px;
+}
+
+.nav-list a.nav-cta:hover,
+.nav-list a.nav-cta:focus {
+    background-color: #B85D22;
+    color: #FFFFFF;
+}
+
+/* Site Footer */
+.site-footer {
+    background-color: #231912;
+    color: #E8DFD5;
+    border-top: 3px solid #D97736;
+    margin-top: 64px;
+}
+
+.footer-container {
+    width: 1280px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 48px 32px 36px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.9fr;
+    gap: 32px;
+}
+
+.site-footer h3,
+.site-footer h4 {
+    font-family: "Cabin", sans-serif;
+    color: #FAF6F0;
+    margin-bottom: 12px;
+}
+
+.site-footer h3 {
+    font-size: 1.35rem;
+}
+
+.site-footer h4 {
+    font-size: 1.05rem;
+    color: #F29F58;
+}
+
+.site-footer p,
+.site-footer address,
+.site-footer li {
+    font-size: 0.95rem;
+    font-style: normal;
+    line-height: 1.65;
+}
+
+.site-footer ul {
+    list-style: none;
+}
+
+.site-footer a {
+    color: #E8DFD5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+    color: #F29F58;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(232, 223, 213, 0.15);
+    text-align: center;
+    padding: 18px 32px;
+    font-size: 0.85rem;
+    color: #B8ACA0;
+}

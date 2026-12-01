@@ -20,6 +20,30 @@
     </head>
 
     <body>
+        <!-- Sticky Header & Single-Page Navigation -->
+        <header class="site-header">
+            <div class="header-container">
+                <a href="#top" class="brand-logo" aria-label="Sun Valley Roasts Coffee Co. Home">
+                    <!-- Original Inline SVG Logo Mark -->
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <circle cx="16" cy="16" r="14" stroke="#D97736" stroke-width="2.5"/>
+                        <path d="M16 7C12 11 12 21 16 25C20 21 20 11 16 7Z" fill="#D97736"/>
+                    </svg>
+                    <span class="brand-name">Sun Valley Roasts</span>
+                </a>
+
+                <nav class="main-nav" aria-label="Primary Navigation">
+                    <ul class="nav-list">
+                        <li><a href="#hero-carousel">Roastery</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Café Menu</a></li>
+                        <li><a href="#brew-guide">Brew Guide</a></li>
+                        <li><a href="#save-order" class="nav-cta">Save Your Order</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
         <main>
             <!-- Featured Menu Section populated via AJAX -->
             <section id="menu" class="menu-section">
@@ -81,5 +105,47 @@
                 </form>
             </section>
         </main>
+        <!-- Site Footer with Company Details, Hours & Navigation -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-brand">
+                    <h3>Sun Valley Roasts Coffee Co.</h3>
+                    <p>Small-batch specialty coffee roasted daily in the heart of the Sonoran Desert. Ethically sourced single-origin beans and house-crafted seasonal drinks.</p>
+                </div>
+
+                <div class="footer-hours">
+                    <h4>Café &amp; Roastery Hours</h4>
+                    <ul>
+                        <li>Monday – Friday: 6:00 AM – 6:00 PM</li>
+                        <li>Saturday – Sunday: 7:00 AM – 5:00 PM</li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact">
+                    <h4>Visit Us</h4>
+                    <address>
+                        415 S. Mill Ave, Suite 104<br>
+                        Tempe, AZ 85281<br>
+                        <a href="tel:+14805550194">(480) 555-0194</a><br>
+                        <a href="mailto:hello@sunvalleyroasts.example.com">hello@sunvalleyroasts.example.com</a>
+                    </address>
+                </div>
+
+                <nav class="footer-nav" aria-label="Footer Navigation">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero-carousel">Back to Top</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Signature Menu</a></li>
+                        <li><a href="#brew-guide">Brew Guide</a></li>
+                        <li><a href="#save-order">Save Go-To Order</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sun Valley Roasts Coffee Co. All rights reserved. Designed &amp; built by Garrett Chin.</p>
+            </div>
+        </footer>
     </body>
 </html>
