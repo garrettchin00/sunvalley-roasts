@@ -32,6 +32,7 @@
       "price": "$4.25",
       "category": "Latte",
       "roast": "Light Roast",
+      "image": "images/vanilla-iced-latte.jpg",
       "alt": "Tall glass of vanilla iced latte swirled with vanilla creamer",
       "description": "Heated Vanilla creamer poured over our signature iced coffee."
     },
@@ -43,6 +44,91 @@
       "image": "images/ethiopia-pour-over.jpg",
       "alt": "Hand-poured single-origin coffee dripping from a ceramic V60 cone into a glass server",
       "description": "Washed heirloom beans brewed to order in a ceramic V60 dripper, highlighting bright jasmine aromatics, bergamot, and white peach."
+    },
+    {
+      "name": "Mocha Frappe",
+      "price": "$5.75",
+      "category": "Blended",
+      "roast": "Medium Roast",
+      "image": "images/mocha-frappe.jpg",
+      "alt": "Frosty mocha frappe topped with whipped cream and chocolate drizzle in a clear cup",
+      "description": "Blended ice, rich espresso, and chocolate syrup topped with whipped cream and a drizzle of chocolate."
+    },
+    {
+      "name": "Caramel Macchiato",
+      "price": "$4.50",
+      "category": "Macchiato",
+      "roast": "Medium Roast",
+      "image": "images/caramel-macchiato.jpg",
+      "alt": "Layered caramel macchiato in a clear glass with espresso, steamed milk, and caramel drizzle",
+      "description": "Steamed milk poured over our signature espresso and finished with a rich caramel drizzle."
+
+    },
+    {
+      "name": "House Blend Coffee",
+      "price": "$3.00",
+      "category": "Brewed Coffee",
+      "roast": "Medium Roast",
+      "image": "images/house-blend-coffee.jpg",
+      "alt": "Steaming cup of house blend coffee in a ceramic mug with a saucer",
+      "description": "Our signature house blend, a smooth and balanced medium roast with notes of chocolate and caramel, perfect for any time of day. Both caffeinated and decaffeinated options available and available to be served hot or iced."
+    },
+    { 
+      "name": "Chocolate Croissant",
+      "price": "$3.75",
+      "category": "Pastry",
+      "image": "images/chocolate-croissant.jpg",
+      "alt": "Flaky chocolate croissant with a golden-brown crust and a rich chocolate filling",
+      "description": "Buttery, flaky croissant filled with rich dark chocolate, perfect for a sweet breakfast or snack."
+
+    },
+    {
+      "name": "Blueberry Muffin",
+      "price": "$3.00",
+      "category": "Pastry",
+      "image": "images/blueberry-muffin.jpg",
+      "alt": "Golden-brown blueberry muffin with a crumbly streusel topping and fresh blueberries",
+      "description": "Moist and fluffy muffin bursting with fresh blueberries, topped with a sweet crumbly streusel."
+    },
+    {
+      "name": "Lemon Poppy Seed Scone",
+      "price": "$3.25",
+      "category": "Pastry",
+      "image": "images/lemon-poppy-seed-scone.jpg",
+      "alt": "Golden-brown lemon poppy seed scone drizzled with a light lemon glaze",
+      "description": "Tender scone infused with fresh lemon zest and poppy seeds, finished with a light lemon glaze."
+    },
+    {
+      "name": "Chocolate Chip Cookie",
+      "price": "$2.50",
+      "category": "Pastry",
+      "image": "images/chocolate-chip-cookie.jpg",
+      "alt": "Warm chocolate chip cookie with gooey chocolate chunks and a golden-brown edge",
+      "description": "Classic cookie loaded with semi-sweet chocolate chips, baked to perfection with a soft center and slightly crisp edges."
+    },
+    {
+      "name": "Chocolate Chip Muffin",
+      "price": "$3.00",
+      "category": "Pastry",
+      "image": "images/chocolate-chip-muffin.jpg",
+      "alt": "Golden-brown chocolate chip muffin with a soft, fluffy interior and chocolate chips throughout",
+      "description": "Moist and fluffy muffin packed with semi-sweet chocolate chips, perfect for a sweet breakfast or snack."
+    },
+    {
+      "name": "Cinnamon Roll",
+      "price": "$3.50",
+      "category": "Pastry",
+      "image": "images/cinnamon-roll.jpg",
+      "alt": "Freshly baked cinnamon roll drizzled with vanilla glaze and sprinkled with cinnamon sugar",
+      "description": "Soft, buttery pastry swirled with cinnamon sugar and topped with a sweet vanilla glaze."
+    },
+    {
+      "name": "Almond Croissant",
+      "price": "$4.00",
+      "category": "Pastry",
+      "image": "images/almond-croissant.jpg",
+      "alt": "Golden-brown almond croissant dusted with powdered sugar and filled with almond cream",
+      "description": "Flaky croissant filled with rich almond cream and topped with sliced almonds and powdered sugar."
     }
   ]
 }
