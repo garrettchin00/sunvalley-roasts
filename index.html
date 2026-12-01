@@ -3,28 +3,34 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Welcome to Sun Valley Roasts!">
+        <meta name="description" content="Small-batch specialty coffee roasted daily in Tempe, Arizona at Sun Valley Roasts Coffee Co.">
         <title>Sun Valley Roasts Coffee Co.</title>
         <meta name="author" content="Garrett Chin">
+
         <!-- Stylesheets -->
         <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
         <link rel="stylesheet" href="styles.css">
+
         <!-- Scripts loaded in <head> with defer in dependency order -->
         <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
         <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
         <script src="scripts.js" defer></script>
-        <!-- FAVICON -->
+
+        <!-- Favicon -->
         <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
-        <!-- GOOGLE FONTS LINKS -->
+
+        <!-- Google Fonts -->
         <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
     </head>
 
-    <body>
+    <body id="top">
         <!-- Sticky Header & Single-Page Navigation -->
         <header class="site-header">
             <div class="header-container">
                 <a href="#top" class="brand-logo" aria-label="Sun Valley Roasts Coffee Co. Home">
-                    <!-- Original Inline SVG Logo Mark -->
                     <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                         <circle cx="16" cy="16" r="14" stroke="#D97736" stroke-width="2.5"/>
                         <path d="M16 7C12 11 12 21 16 25C20 21 20 11 16 7Z" fill="#D97736"/>
@@ -45,10 +51,10 @@
         </header>
 
         <main>
-            <!-- Hero Slideshow / Carousel (3+ images required) -->
+            <!-- 1. Hero Slideshow / Carousel (Slick Carousel Plugin - 3+ Images) -->
             <section id="hero-carousel" class="hero-section">
-                <div class="carousel-wrapper">
-                    <div class="carousel-slide is-active">
+                <div class="carousel-wrapper fade">
+                    <div class="carousel-slide">
                         <img src="images/slide-1.jpg" alt="Freshly roasted coffee beans cooling in roaster tray">
                         <div class="slide-caption">
                             <h2>Small-Batch Desert Roasting</h2>
@@ -69,15 +75,6 @@
                             <p>Stop by Mill Avenue for morning pour-overs and pastries.</p>
                         </div>
                     </div>
-
-                    <button type="button" class="prev-btn" aria-label="Previous slide">&#10094;</button>
-                    <button type="button" class="next-btn" aria-label="Next slide">&#10095;</button>
-
-                    <div class="carousel-dots" role="group" aria-label="Slide controls">
-                        <button type="button" class="dot is-active" data-slide="0" aria-pressed="true" aria-label="Show slide 1"></button>
-                        <button type="button" class="dot" data-slide="1" aria-pressed="false" aria-label="Show slide 2"></button>
-                        <button type="button" class="dot" data-slide="2" aria-pressed="false" aria-label="Show slide 3"></button>
-                    </div>
                 </div>
             </section>
 
@@ -87,23 +84,23 @@
                 <p>Founded in Tempe in 2019, Sun Valley Roasts Coffee Co. partners directly with high-altitude growers to bring bright, balanced single-origin coffees to the Valley of the Sun.</p>
             </section>
 
-            <!-- Featured Menu Section populated via AJAX -->
+            <!-- 2. Featured Menu Section Populated via AJAX -->
             <section id="menu" class="menu-section">
                 <h1>Signature Café Menu</h1>
                 <p class="section-intro">Crafted daily using small-batch beans roasted in-house.</p>
 
-                <!-- AJAX content will be injected into this container -->
                 <div id="menu-grid" class="menu-grid" aria-live="polite">
                     <p class="loading-msg">Loading today's menu...</p>
                 </div>
             </section>
-            <!-- 1. Personalized Web Storage Banner (Hidden until an order is saved) -->
+
+            <!-- Personalized Web Storage Banner (Hidden until an order is saved) -->
             <aside id="saved-order-banner" class="saved-order-banner" hidden aria-live="polite">
                 <p id="saved-order-text"></p>
                 <button type="button" id="clear-order-btn" class="btn-secondary">Clear Saved Order</button>
             </aside>
 
-            <!-- Interactive Brew Guide (jQuery UI Accordion) -->
+            <!-- 3. Interactive Brew Guide (jQuery UI Accordion Widget) -->
             <section id="brew-guide" class="brew-guide-section">
                 <h2>Home Brew Guide</h2>
                 <p>Dial in your morning cup using the recommended ratios from our roastery.</p>
@@ -126,102 +123,92 @@
                 </div>
             </section>
 
-            <!-- 2. Save Your Favorite Order Section -->
+            <!-- 4. Save Your Favorite Order Section (Web Storage + jQuery UI Datepicker) -->
             <section id="save-order" class="order-section">
                 <h2>Save Your Go-To Order</h2>
-                <p>Store your favorite drink in your browser so we remember it next time you visit.</p>
+                <p>Store your favorite drink and pastry in your browser so we remember it next time you visit.</p>
 
                 <form id="favorite-order-form" class="order-form">
                     <div class="form-group">
-                    <label for="customer-name">Your Name</label>
-                    <input type="text" id="customer-name" name="customerName" placeholder="e.g., Jordan" required>
+                        <label for="customer-name">Your Name</label>
+                        <input type="text" id="customer-name" name="customerName" placeholder="e.g., Jordan" required>
                     </div>
 
                     <div class="form-group">
-                    <label for="favorite-drink">Favorite Drink</label>
-                    <select id="favorite-drink" name="favoriteDrink" required>
-                        <option value="">-- Choose a drink --</option>
-                        <option value="Sonoran Honey Cortado">Sonoran Honey Cortado</option>
-                        <option value="Prickly Pear Cold Brew">Prickly Pear Cold Brew</option>
-                        <option value="Spiced Cardamom Oat Latte">Spiced Cardamom Oat Latte</option>
-                        <option value="Ethiopia Yirgacheffe Pour Over">Ethiopia Yirgacheffe Pour Over</option>
-                    </select>
+                        <label for="favorite-drink">Favorite Drink</label>
+                        <select id="favorite-drink" name="favoriteDrink" required>
+                            <option value="">-- Choose a drink --</option>
+                            <option value="Sonoran Honey Cortado">Sonoran Honey Cortado</option>
+                            <option value="Prickly Pear Cold Brew">Prickly Pear Cold Brew</option>
+                            <option value="Spiced Cardamom Oat Latte">Spiced Cardamom Oat Latte</option>
+                            <option value="Ethiopia Yirgacheffe Pour Over">Ethiopia Yirgacheffe Pour Over</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                    <label for="milk-choice">Milk / Preference</label>
-                    <select id="milk-choice" name="milkChoice">
-                        <option value="">-- Choose a milk --</option>
-                        <option value="Whole Milk">Whole Milk</option>
-                        <option value="Oat Milk">Oat Milk</option>
-                        <option value="Almond Milk">Almond Milk</option>
-                        <option value="Half & Half">Half & Half</option>
-                        <option value="Vanilla Creamer">Vanilla Creamer</option>
-                        <option value="Black / No Milk">Black / No Milk</option>
-                    </select>
+                        <label for="milk-choice">Milk / Preference</label>
+                        <select id="milk-choice" name="milkChoice">
+                            <option value="">-- Choose a milk --</option>
+                            <option value="Whole Milk">Whole Milk</option>
+                            <option value="Oat Milk">Oat Milk</option>
+                            <option value="Almond Milk">Almond Milk</option>
+                            <option value="Half & Half">Half & Half</option>
+                            <option value="Vanilla Creamer">Vanilla Creamer</option>
+                            <option value="Black / No Milk">Black / No Milk</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                    <label for="temp-choice">Temperature</label>
-                    <select id="temp-choice" name="tempChoice">
-                        <option value="Hot">Hot</option>
-                        <option value="Iced">Iced</option>
-                    </select>
+                        <label for="sweetener-choice">Sweetener</label>
+                        <select id="sweetener-choice" name="sweetenerChoice">
+                            <option value="">-- Choose a sweetener --</option>
+                            <option value="No Sweetener">No Sweetener</option>
+                            <option value="Sonoran Mesquite Honey">Sonoran Mesquite Honey</option>
+                            <option value="Agave Nectar">Agave Nectar</option>
+                            <option value="Vanilla Bean Syrup">Vanilla Bean Syrup</option>
+                            <option value="Brown Sugar Cinnamon">Brown Sugar Cinnamon</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                    <label for="size-choice">Size</label>
-                    <select id="size-choice" name="sizeChoice">
-                        <option value="Small">Small (12oz)</option>
-                        <option value="Medium">Medium (16oz)</option>
-                        <option value="Large">Large (20oz)</option>
-                    </select>
+                        <label for="temp-choice">Temperature</label>
+                        <select id="temp-choice" name="tempChoice">
+                            <option value="Hot">Hot</option>
+                            <option value="Iced">Iced</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                    <label for="sweetener-choice">Sweetener</label>
-                    <select id="sweetener-choice" name="sweetenerChoice">
-                        <option value="">-- Choose a sweetener --</option>
-                        <option value="Raw Sugar">Raw Sugar</option>
-                        <option value="Honey">Honey</option>
-                        <option value="Agave">Agave</option>
-                        <option value="Stevia">Stevia</option>
-                        <option value="No Sweetener">No Sweetener</option>
-                    </select>
+                        <label for="favorite-pastry">Favorite Pastry</label>
+                        <select id="favorite-pastry" name="favoritePastry">
+                            <option value="">-- Choose a pastry --</option>
+                            <option value="Almond Croissant">Almond Croissant</option>
+                            <option value="Cardamom Morning Bun">Cardamom Morning Bun</option>
+                            <option value="Prickly Pear Scone">Prickly Pear Scone</option>
+                            <option value="Chocolate Espresso Muffin">Chocolate Espresso Muffin</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
-                    <label for="favorite-pastry">Favorite Pastry</label>
-                    <select id="favorite-pastry" name="favoritePastry">
-                        <option value="">-- Choose a pastry --</option>
-                        <option value="Chocolate Croissant">Chocolate Croissant</option>
-                        <option value="Almond Croissant">Almond Croissant</option>
-                        <option value="Butter Croissant">Butter Croissant</option>
-                        <option value="Cinnamon Roll">Cinnamon Roll</option>
-                        <option value="Blueberry Muffin">Blueberry Muffin</option>
-                        <option value="Chocolate Chip Muffin">Chocolate Chip Muffin</option>
-                        <option value="Chocolate Chip Cookie">Chocolate Chip Cookie</option>
-                        <option value="Lemon Poppy Seed Scone">Lemon Poppy Seed Scone</option>
-                        <option value="No Pastry">No Pastry</option>
-                    </select>
+                        <label for="custom-notes">Custom Notes</label>
+                        <textarea id="custom-notes" name="customNotes" placeholder="Any special requests or modifications?"></textarea>
                     </div>
 
                     <div class="form-group">
-                    <label for="custom-notes">Custom Notes</label>
-                    <textarea id="custom-notes" name="customNotes" placeholder="Any special requests or modifications?"></textarea>
+                        <label for="pickup-date">Preferred Pickup Date</label>
+                        <input type="text" id="pickup-date" name="pickupDate" placeholder="Select a date" required>
                     </div>
 
                     <div class="form-group">
-                    <label for="pickup-date">Preferred Pickup Date</label>
-                    <input type="text" id="pickup-date" name="pickupDate" placeholder="Select a date" required>
-                    <label for="pickup-time">Preferred Pickup Time</label>
-                    <input type="text" id="pickup-time" name="pickupTime" placeholder="Select a time" required>
+                        <label for="pickup-time">Preferred Pickup Time</label>
+                        <input type="text" id="pickup-time" name="pickupTime" placeholder="e.g., 8:30 AM" required>
                     </div>
 
                     <button type="submit" class="btn-primary">Save My Order</button>
                 </form>
             </section>
         </main>
+
         <!-- Site Footer with Company Details, Hours & Navigation -->
         <footer class="site-footer">
             <div class="footer-container">
@@ -244,14 +231,14 @@
                         415 S. Mill Ave, Suite 104<br>
                         Tempe, AZ 85281<br>
                         <a href="tel:+14805550194">(480) 555-0194</a><br>
-                        <a href="mailto:hello@sunvalleyroasts.example.com">hello@sunvalleyroasts.example.com</a>
+                        <a href="mailto:hello@sunvalleyroasts.com">hello@sunvalleyroasts.com</a>
                     </address>
                 </div>
 
                 <nav class="footer-nav" aria-label="Footer Navigation">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#hero-carousel">Back to Top</a></li>
+                        <li><a href="#top">Back to Top</a></li>
                         <li><a href="#about">Our Story</a></li>
                         <li><a href="#menu">Signature Menu</a></li>
                         <li><a href="#brew-guide">Brew Guide</a></li>

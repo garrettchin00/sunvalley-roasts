@@ -5,11 +5,12 @@
  * Tools & Libraries Used:
  * - jQuery 3.7.1 (https://jquery.com/)
  * - jQuery UI 1.14.1 (https://jqueryui.com/) - Accordion & Datepicker Widgets
+ * - Slick Carousel 1.8.1 (https://kenwheeler.github.io/slick/) - Hero Fade Slideshow
  * - Google Fonts: Cabin & Open Sans
  *
  * Asset & Image Sources:
  * - Custom SVG brand logo created by Garrett Chin
- * - Hero slideshow & menu photography sourced from [Insert your photo source, e.g., Unsplash / Pexels / personal photography]
+ * - Hero slideshow & menu photography sourced from [Insert your photo source, e.g., Unsplash / Pexels]
  */
 
 "use strict";
@@ -17,7 +18,7 @@
 const STORAGE_KEY = "sunValleyFavoriteOrder";
 
 $(document).ready(function () {
-    // 1. Initialize Hero Slideshow / Carousel
+    // 1. Initialize Hero Slideshow / Carousel (Slick Plugin)
     initHeroCarousel();
 
     // 2. Initialize jQuery UI Widgets (Brew Guide Accordion & Pickup Datepicker)
@@ -31,66 +32,23 @@ $(document).ready(function () {
 });
 
 /**
- * 1. HERO SLIDESHOW / CAROUSEL
- * Powers previous/next buttons, indicator dots, and auto-advance timer.
+ * 1. HERO SLIDESHOW / CAROUSEL (Slick Carousel Plugin)
+ * Initializes the fade slideshow on .fade with dots, infinite loop, and smooth linear fade.
  */
 function initHeroCarousel() {
-    const $slides = $(".carousel-slide");
-    const $dots = $(".carousel-dots .dot");
-    const totalSlides = $slides.length;
-    let currentIndex = 0;
-    let autoSlideTimer = null;
-    const slideIntervalMs = 5000;
+    const $carousel = $(".fade");
 
-    if (totalSlides === 0) {
-        return;
+    if ($carousel.length > 0 && $.fn.slick) {
+        $carousel.slick({
+            dots: true,
+            infinite: true,
+            speed: 500,
+            fade: true,
+            cssEase: "linear",
+            autoplay: true,
+            autoplaySpeed: 5000
+        });
     }
-
-    function showSlide(index) {
-        currentIndex = (index + totalSlides) % totalSlides;
-
-        $slides.removeClass("is-active").stop(true, true).fadeOut(350);
-        $slides.eq(currentIndex).addClass("is-active").stop(true, true).fadeIn(350);
-
-        $dots.removeClass("is-active").attr("aria-pressed", "false");
-        $dots.eq(currentIndex).addClass("is-active").attr("aria-pressed", "true");
-    }
-
-    function startAutoSlide() {
-        stopAutoSlide();
-        autoSlideTimer = setInterval(function () {
-            showSlide(currentIndex + 1);
-        }, slideIntervalMs);
-    }
-
-    function stopAutoSlide() {
-        if (autoSlideTimer !== null) {
-            clearInterval(autoSlideTimer);
-            autoSlideTimer = null;
-        }
-    }
-
-    $(".next-btn").on("click", function () {
-        showSlide(currentIndex + 1);
-        startAutoSlide();
-    });
-
-    $(".prev-btn").on("click", function () {
-        showSlide(currentIndex - 1);
-        startAutoSlide();
-    });
-
-    $dots.on("click", function () {
-        const targetIndex = Number($(this).data("slide"));
-        showSlide(targetIndex);
-        startAutoSlide();
-    });
-
-    $(".carousel-wrapper").on("mouseenter", stopAutoSlide).on("mouseleave", startAutoSlide);
-
-    // Initialize starting slide
-    $slides.hide().eq(0).show().addClass("is-active");
-    startAutoSlide();
 }
 
 /**
@@ -177,7 +135,7 @@ function loadCafeMenu() {
 
 /**
  * 4. WEB STORAGE (LOCALSTORAGE)
- * Saves, retrieves, displays, and clears the user's favorite drink order.
+ * Saves, retrieves, displays, and clears the user's favorite drink & pastry order.
  */
 function initFavoriteOrderStorage() {
     displaySavedOrder();
@@ -237,10 +195,8 @@ function displaySavedOrder() {
     try {
         const savedOrder = JSON.parse(rawData);
 
-        // Combine optional milk & sweetener details cleanly
         const customizations = [savedOrder.milk, savedOrder.sweetener].filter(Boolean);
         const customPart = customizations.length > 0 ? ` (${customizations.join(", ")})` : "";
-
         const pastryPart = savedOrder.pastry ? ` + ${savedOrder.pastry}` : "";
         const pickupPart =
             savedOrder.pickupDate && savedOrder.pickupTime
@@ -253,7 +209,6 @@ function displaySavedOrder() {
         $("#saved-order-text").text(message);
         $("#saved-order-banner").removeAttr("hidden");
 
-        // Restore all form inputs on page reload
         $("#customer-name").val(savedOrder.name);
         $("#favorite-drink").val(savedOrder.drink);
         $("#milk-choice").val(savedOrder.milk || "");
