@@ -45,6 +45,48 @@
         </header>
 
         <main>
+            <!-- Hero Slideshow / Carousel (3+ images required) -->
+            <section id="hero-carousel" class="hero-section">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slide is-active">
+                        <img src="images/slide-1.jpg" alt="Freshly roasted coffee beans cooling in roaster tray">
+                        <div class="slide-caption">
+                            <h2>Small-Batch Desert Roasting</h2>
+                            <p>Roasted daily in Tempe, Arizona for peak flavor clarity.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/slide-2.jpg" alt="Barista pouring latte art into a ceramic cup">
+                        <div class="slide-caption">
+                            <h2>Crafted by Hand</h2>
+                            <p>Precision espresso and seasonal Sonoran botanicals.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="images/slide-3.jpg" alt="Sunlit café interior with wooden tables and plants">
+                        <div class="slide-caption">
+                            <h2>Your Neighborhood Roastery</h2>
+                            <p>Stop by Mill Avenue for morning pour-overs and pastries.</p>
+                        </div>
+                    </div>
+
+                    <button type="button" class="prev-btn" aria-label="Previous slide">&#10094;</button>
+                    <button type="button" class="next-btn" aria-label="Next slide">&#10095;</button>
+
+                    <div class="carousel-dots" role="tablist" aria-label="Slide controls">
+                        <button type="button" class="dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Slide 1"></button>
+                        <button type="button" class="dot" data-slide="1" role="tab" aria-selected="false" aria-label="Slide 2"></button>
+                        <button type="button" class="dot" data-slide="2" role="tab" aria-selected="false" aria-label="Slide 3"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About / Our Story Section -->
+            <section id="about" class="about-section">
+                <h2>Our Story</h2>
+                <p>Founded in Tempe in 2019, Sun Valley Roasts Coffee Co. partners directly with high-altitude growers to bring bright, balanced single-origin coffees to the Valley of the Sun.</p>
+            </section>
+
             <!-- Featured Menu Section populated via AJAX -->
             <section id="menu" class="menu-section">
                 <h1>Signature Café Menu</h1>
