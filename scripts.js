@@ -103,7 +103,7 @@ function loadCafeMenu() {
     const $menuGrid = $("#menu-grid");
 
     $.ajax({
-        url: "data/menu.json",
+        url: "menu/menu.json",
         method: "GET",
         dataType: "json"
     })
