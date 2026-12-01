@@ -16,6 +16,8 @@
     --gray: #939393;
     --dk-gray: #222;
     --orange: #D97736;
+    --burnt-orange: #B85D22;
+    --bright-orange: #F29F58;
 
     /* Other Colors */
     --box-shadow-sm: -3px 3px 6px var(--gray);
@@ -170,7 +172,7 @@
 
 .btn-primary {
   padding: 0.7rem 1.25rem;
-  background-color: var(--brown);
+  background-color: var(--orange);
   color: var(--white);
   border: none;
   border-radius: 6px;
