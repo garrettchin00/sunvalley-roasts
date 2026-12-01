@@ -129,6 +129,14 @@
       "image": "images/almond-croissant.jpg",
       "alt": "Golden-brown almond croissant dusted with powdered sugar and filled with almond cream",
       "description": "Flaky croissant filled with rich almond cream and topped with sliced almonds and powdered sugar."
+    },
+    {
+      "name": "Butter Croissant",
+      "price": "$3.50",
+      "category": "Pastry",
+      "image": "images/butter-croissant.jpg",
+      "alt": "Golden-brown butter croissant with a flaky, layered texture",
+      "description": "Classic buttery croissant with a flaky, layered texture, perfect for breakfast or a snack."
     }
   ]
 }

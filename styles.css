@@ -1,23 +1,14 @@
 /* CSS BY Garrett Chin */
 
-/* IMPORTED FONTS */
-@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-
-
 /* ---------- CSS Variables ---------- */
 :root {
   /* Theme Colors */
-  --red: #A60321;
   --white: #ffffff;
   --cream: #F2E9D8;
   --off-white: #FAF6F0;
   --brown: #8C5C32;
   --chocolate: #2c1e16;
   --espresso: #231912;
-  --coral: #D97B66;
-  --black: #020202;
-  --gray: #939393;
-  --dk-gray: #222222;
   --orange: #D97736;
   --burnt-orange: #B85D22;
   --bright-orange: #F29F58;
@@ -376,12 +367,12 @@ img {
 
 .order-form {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) auto;
-  gap: 1rem;
-  align-items: end;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
   margin-top: 1.5rem;
   background-color: var(--cream);
-  padding: 1.5rem;
+  padding: 1.75rem;
   border-radius: 10px;
   border: 1px solid rgba(140, 92, 50, 0.3);
 }
@@ -392,13 +383,19 @@ img {
   gap: 0.4rem;
 }
 
+.form-group input + label {
+  margin-top: 0.6rem;
+}
+
 .form-group label {
   font-size: 0.9rem;
   font-weight: 600;
 }
 
 .form-group input,
-.form-group select {
+.form-group select,
+.form-group textarea {
+  width: 100%;
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--brown);
   border-radius: 6px;
@@ -408,8 +405,15 @@ img {
   background-color: var(--white);
 }
 
+.form-group textarea {
+  min-height: 98px;
+  resize: vertical;
+}
+
 .btn-primary {
-  padding: 0.7rem 1.35rem;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.75rem 1.5rem;
   background-color: var(--orange);
   color: var(--white);
   border: none;
@@ -545,10 +549,6 @@ img {
     grid-template-columns: 1fr 1fr;
   }
 
-  .btn-primary {
-    grid-column: span 2;
-  }
-
   .footer-container {
     grid-template-columns: 1fr 1fr;
   }
@@ -573,7 +573,7 @@ img {
   }
 
   .btn-primary {
-    grid-column: span 1;
+    justify-self: stretch;
   }
 
   .footer-container {
