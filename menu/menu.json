@@ -28,6 +28,14 @@
       "description": "Velvety steamed barista oat milk pulled over our house espresso blend with freshly cracked green cardamom pods and organic agave."
     },
     {
+      "name": "Vanilla Iced Latte",
+      "price": "$4.25",
+      "category": "Latte",
+      "roast": "Light Roast",
+      "image": "images/iced-vanilla-latte.jpg",
+      "description": "Heated Vanilla creamer poured over our signature iced coffee."
+    },
+    {
       "name": "Ethiopia Yirgacheffe Pour Over",
       "price": "$5.00",
       "category": "Single Origin",
