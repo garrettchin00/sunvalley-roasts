@@ -362,3 +362,11 @@ a:hover{
   color: var(--bright-orange);
   text-decoration-color: var(--white);
 }
+
+.brew-guide, .brew-guide-section, .brew-guide h2, .brew-guide p, .brew-guide a {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  font-family: var(--font-family);
+  color: var(--chocolate);
+}
