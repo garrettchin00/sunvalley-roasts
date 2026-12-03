@@ -10,7 +10,6 @@
  *
  * Asset & Image Sources:
  * - Custom SVG brand logo created by Garrett Chin
- * - Hero slideshow & menu photography sourced from [Insert your photo source, e.g., Unsplash / Pexels]
  */
 
 "use strict";
