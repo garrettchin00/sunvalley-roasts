@@ -223,3 +223,4 @@ function displaySavedOrder() {
         localStorage.removeItem(STORAGE_KEY);
     }
 }
+$("#current-year").text(new Date().getFullYear());
