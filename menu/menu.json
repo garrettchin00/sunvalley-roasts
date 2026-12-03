@@ -126,6 +126,14 @@
       "description": "Tender scone infused with fresh lemon zest and poppy seeds, finished with a light lemon glaze."
     },
     {
+      "name": "Blueberry Scone",
+      "price": "$3.25",
+      "category": "Pastry",
+      "image": "images/blueberry-scone.jpg",
+      "alt": "Golden-brown blueberry scone with a crumbly texture and fresh blueberries",
+      "description": "Buttery scone filled with juicy blueberries, perfect for breakfast or a sweet snack."
+    },
+    {
       "name": "Chocolate Chip Cookie",
       "price": "$2.50",
       "category": "Pastry",

@@ -1,32 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Small-batch specialty coffee roasted daily in Tempe, Arizona at Sun Valley Roasts Coffee Co.">
-        <title>Sun Valley Roasts Coffee Co.</title>
-        <meta name="author" content="Garrett Chin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Small-batch specialty coffee roasted daily in Tempe, Arizona at Sun Valley Roasts Coffee Co.">
+    <title>Sun Valley Roasts Coffee Co.</title>
+    <meta name="author" content="Garrett Chin">
 
-        <!-- Stylesheets -->
-        <link rel="stylesheet" href="https://code.jquery.com/ui/1.14.1/themes/base/jquery-ui.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
-        <link rel="stylesheet" href="styles.css">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+    <link rel="stylesheet" href="styles.css">
 
-        <!-- Scripts loaded in <head> with defer in dependency order -->
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-        <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
-        <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
-        <script src="scripts.js" defer></script>
+    <!-- Scripts loaded in <head> with defer in dependency order -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js" defer></script>
+    <script src="scripts.js" defer></script>
 
-        <!-- Favicon -->
-        <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
+    <!-- Favicon -->
+    <link rel="icon" href="images/favicon_io/favicon.ico" type="image/x-icon">
 
-        <!-- Google Fonts -->
-        <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
-    </head>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+</head>
 
-    <body id="top">
+<body id="top">
         <!-- Sticky Header & Single-Page Navigation -->
         <header class="site-header">
             <div class="header-container">
@@ -35,7 +35,7 @@
                         <circle cx="16" cy="16" r="14" stroke="#D97736" stroke-width="2.5"/>
                         <path d="M16 7C12 11 12 21 16 25C20 21 20 11 16 7Z" fill="#D97736"/>
                     </svg>
-                    <span class="brand-name">Sun Valley Roasts</span>
+                    <h1>Sun Valley Roasts</h1>
                 </a>
 
                 <nav class="main-nav" aria-label="Primary Navigation">
@@ -86,7 +86,7 @@
 
             <!-- 2. Featured Menu Section Populated via AJAX -->
             <section id="menu" class="menu-section">
-                <h1>Signature Café Menu</h1>
+                <h2>Signature Café Menu</h2>
                 <p class="section-intro">Crafted daily using small-batch beans roasted in-house.</p>
 
                 <div id="menu-grid" class="menu-grid" aria-live="polite">
@@ -164,6 +164,8 @@
                             <option value="">-- Choose a sweetener --</option>
                             <option value="No Sweetener">No Sweetener</option>
                             <option value="Sonoran Mesquite Honey">Sonoran Mesquite Honey</option>
+                            <option value="Organic Cane Sugar">Organic Cane Sugar</option>
+                            <option value="Splenda">Splenda</option>
                             <option value="Agave Nectar">Agave Nectar</option>
                             <option value="Vanilla Bean Syrup">Vanilla Bean Syrup</option>
                             <option value="Brown Sugar Cinnamon">Brown Sugar Cinnamon</option>
@@ -196,7 +198,7 @@
 
                     <div class="form-group">
                         <label for="pickup-date">Preferred Pickup Date</label>
-                        <input type="text" id="pickup-date" name="pickupDate" placeholder="Select a date" required>
+                        <input type="text" id="pickup-date" name="pickupDate" placeholder="Select a date" required autocomplete="off">
                     </div>
 
                     <div class="form-group">
@@ -248,7 +250,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Sun Valley Roasts Coffee Co. All rights reserved. Designed &amp; built by Garrett Chin.</p>
+                <p>&copy; <span id="current-year"></span> Sun Valley Roasts Coffee Co. All rights reserved. Designed &amp; built by Garrett Chin.</p>
             </div>
         </footer>
     </body>
